@@ -118,6 +118,7 @@
   <nav aria-label="Sections">
     <a href="#install">Install</a>
     <a href="#how">How it works</a>
+    <a href="./traces/">Traces</a>
     <a href="#license">License</a>
   </nav>
 </header>
@@ -150,7 +151,7 @@
 <span class="find">  - P1 demo.rs:1 stubborn demo bug</span>
 <span class="esc">ESCALATED after 3 rounds: Survivor(Finding { severity: P1, file: "demo.rs", line: Some(1), issue: "stubborn demo bug", proposed_fix: "apply the demo fix" })</span></pre>
     </div>
-    <figcaption class="note">Real output of the built-in demo, slowed down so it can be read; it finishes in a fraction of a second. The demo uses a scripted fixer and reviewer, so it runs offline with no account or API key. In the first run the reviewer rejects the change once and the fix passes. In the second the same problem survives every fix, so it stops and hands the problem back instead of looping.</figcaption>
+    <figcaption class="note">Real output of the built-in demo, slowed down so it can be read; it finishes in a fraction of a second. The demo uses a scripted fixer and reviewer, so it runs offline with no account or API key. In the first run the reviewer rejects the change once and the fix passes. In the second the same problem survives every fix, so it stops and hands the problem back instead of looping. For live model runs with real verification failures and rollbacks, see <a href="./traces/">three recorded traces</a>.</figcaption>
   </figure>
 </section>
 

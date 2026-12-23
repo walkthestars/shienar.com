@@ -131,7 +131,7 @@
     <a class="btn primary" href="#install">Install free</a>
     <a class="btn ghost" href="https://github.com/walkthestars/polymorph">Source on GitHub</a>
   </div>
-  <p class="meta">Version 1.1.3 · Open source (AGPL-3.0) · Windows, Linux, macOS · Works with Claude Code, Codex, Cursor, or any MCP or command-line client</p>
+  <p class="meta">Version 1.2.0 · Open source (AGPL-3.0) · Windows, Linux, macOS · Works with Claude Code, Codex, Cursor, local Ollama, or any MCP or command-line client</p>
 
   <figure class="demo">
     <div class="term">
@@ -151,7 +151,7 @@
 <span class="find">  - P1 demo.rs:1 stubborn demo bug</span>
 <span class="esc">ESCALATED after 3 rounds: Survivor(Finding { severity: P1, file: "demo.rs", line: Some(1), issue: "stubborn demo bug", proposed_fix: "apply the demo fix" })</span></pre>
     </div>
-    <figcaption class="note">Real output of the built-in demo, slowed down so it can be read; it finishes in a fraction of a second. The demo uses a scripted fixer and reviewer, so it runs offline with no account or API key. In the first run the reviewer rejects the change once and the fix passes. In the second the same problem survives every fix, so it stops and hands the problem back instead of looping. For live model runs with real verification failures and rollbacks, see <a href="./traces/">three recorded traces</a>.</figcaption>
+    <figcaption class="note">Real output of the built-in demo, slowed down so it can be read; it finishes in a fraction of a second. The demo uses a scripted fixer and reviewer, so it runs offline with no account or API key. In the first run the reviewer rejects the change once and the fix passes. In the second the same problem survives every fix, so it stops and hands the problem back instead of looping. For live model runs — including air-gapped Ollama, Verus and CBMC proof gates, hostile-repo defense, and real verification rollbacks — see <a href="./traces/">six recorded traces</a>.</figcaption>
   </figure>
 </section>
 
@@ -175,7 +175,7 @@
     <button class="copy" type="button">Copy</button>
     <code>polymorph review demo</code>
   </div>
-  <p class="note">Prefer a download? Archives for each platform are on the <a href="https://github.com/walkthestars/polymorph/releases/latest">releases page</a>. To use it on your own code you bring your own model provider key.</p>
+  <p class="note">Prefer a download? Archives for each platform are on the <a href="https://github.com/walkthestars/polymorph/releases/latest">releases page</a>. To use it on your own code you bring your own model provider key, or run fully offline against local Ollama with <code>--offline</code>.</p>
 </section>
 
 <section id="how">
@@ -183,19 +183,19 @@
   <h2>The agent decides what to build. Polymorph checks that it was built.</h2>
   <ol class="steps">
     <li><strong>You state the goal and how to check it.</strong> A sentence describing the change, the files involved, and the commands that must pass, such as your test suite.</li>
-    <li><strong>A model makes the edit.</strong> Each edit is verified against the exact lines it claims to change, so a stale edit cannot quietly corrupt a file.</li>
+    <li><strong>A model makes the edit.</strong> Untrusted repository configs are stripped by default, and each edit is verified against the exact lines it claims to change so a stale edit cannot quietly corrupt a file.</li>
     <li><strong>Your checks run.</strong> If a command you declared fails, the change cannot pass, whatever the reviewer says.</li>
     <li><strong>A separate reviewer grades it.</strong> It sees the goal, the result and the check output, not the first model's reasoning, and returns pass or fail with findings.</li>
-    <li><strong>Pass, or put everything back.</strong> A change that does not pass is undone, byte for byte, and the attempt is archived.</li>
+    <li><strong>Pass, or put everything back.</strong> A change that does not pass is undone, byte for byte, the attempt is archived, and the run is recorded in a hash-chained ledger.</li>
   </ol>
 
   <div class="grid">
     <div class="card"><h3>Your tests have the last word</h3><p>Failing checks veto a passing review. The model cannot talk its way past them.</p></div>
     <div class="card"><h3>Failed changes are undone</h3><p>Files are restored to their original bytes when a change fails or is interrupted.</p></div>
-    <div class="card"><h3>A record of every round</h3><p>Each attempt, verdict and finding can be written to a file a person or another tool can read.</p></div>
-    <div class="card"><h3>Your models, your keys</h3><p>Use the provider you already have, or a self-hosted endpoint. Nothing is sent to us.</p></div>
+    <div class="card"><h3>A tamper-evident record</h3><p>Every round appends to a hash-chained JSONL ledger (<code>--ledger</code>) with optional Ed25519 DSSE attestations, SARIF reports, and offline HTML traces.</p></div>
+    <div class="card"><h3>Local, offline, and trust-gated</h3><p>Use your own provider key or run air-gapped with local Ollama (<code>--offline</code>). Untrusted project configs and prompts stay blocked until you approve them.</p></div>
   </div>
-  <p class="note" style="margin-top:18px">Also included, marked experimental: a proof gate that checks stated properties of small units with an SMT solver and writes a certificate that can be re-checked. Details are in the <a href="https://github.com/walkthestars/polymorph/blob/main/docs/PROOF.md">documentation</a>.</p>
+  <p class="note" style="margin-top:18px">Also included: a multi-backend proof gate supporting SMT (<code>z3</code>), native Rust (<code>verus</code>, deductive), and C (<code>cbmc</code>, bounded model checking) that blocks proof escapes like <code>admit()</code> and writes re-checkable certificates. Details are in the <a href="https://github.com/walkthestars/polymorph/blob/main/docs/PROOF.md">documentation</a>.</p>
 </section>
 
 <section id="license">
